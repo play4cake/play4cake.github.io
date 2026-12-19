@@ -1,0 +1,58 @@
+name: Pages
+
+# Publishes the site to GitHub Pages with fresh stars and releases from the GitHub API:
+# after every push to main, every day and on demand (Actions -> Pages -> Run workflow).
+# Nothing is committed: the repository keeps its own snapshot in data/github.json, the live site gets
+# a fresh one. If the API or a check fails, nothing is published and the site stays as it was.
+# Pull requests only build and check.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 4 * * *" # every day at 04:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fresh data from the GitHub API
+        env:
+          # read-only token of this run: 1000 API requests per hour instead of 60
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -I tools/build.py --refresh
+      - name: HTML, links, pictures and no third-party requests
+        run: python3 -I -m unittest discover -s tests -v
+      - name: Only the site goes out (index.html, ru/, assets/)
+        run: python3 -I tools/build.py --dist _site
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

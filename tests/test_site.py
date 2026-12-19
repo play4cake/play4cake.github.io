@@ -4,12 +4,18 @@ import html.parser
 import json
 import pathlib
 import re
+import struct
 import subprocess
 import sys
+import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = {"en": ROOT / "index.html", "ru": ROOT / "ru" / "index.html"}
+# preview pictures: file -> size; og-*.png are published, docs/social-preview.png is uploaded to GitHub by hand
+PICTURES = {"assets/og-en.png": (1200, 630), "assets/og-ru.png": (1200, 630), "docs/social-preview.png": (1280, 640)}
+# only the image itself, no text or other metadata chunks
+PNG_CHUNKS_OK = {b"IHDR", b"PLTE", b"tRNS", b"IDAT", b"IEND"}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr",
         # SVG elements written as <x .../> are self-closed by the parser callback below
         }
@@ -21,9 +27,12 @@ class Tags(html.parser.HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.stack, self.errors, self.ids, self.hrefs, self.srcs, self.text = [], [], [], [], [], []
+        self.meta = {}
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "meta" and (a.get("property") or a.get("name")):
+            self.meta[a.get("property") or a.get("name")] = a.get("content", "")
         if "id" in a:
             self.ids.append(a["id"])
         if "href" in a:
@@ -52,6 +61,17 @@ class Tags(html.parser.HTMLParser):
 
     def handle_data(self, data):
         self.text.append(data)
+
+
+def png_chunks(data):
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        raise ValueError("not a PNG")
+    pos, kinds = 8, []
+    while pos < len(data):
+        n, kind = struct.unpack(">I4s", data[pos:pos + 8])
+        kinds.append(kind)
+        pos += 12 + n
+    return kinds
 
 
 def parse(path):
@@ -120,6 +140,60 @@ class Site(unittest.TestCase):
         for lang, path in PAGES.items():
             text = path.read_text(encoding="utf-8")
             self.assertIsNone(re.search(r"\$\{?[a-z_]+\}?", text.replace("$ docker", "")), lang)
+
+    def test_preview_pictures(self):
+        site = self.cfg["site"].rstrip("/") + "/"
+        for lang, path in PAGES.items():
+            m = parse(path).meta
+            url = m.get("og:image", "")
+            self.assertTrue(url.startswith(site + "assets/"), f"{lang}: {url}")
+            rel = url[len(site):]
+            self.assertIn(rel, PICTURES, f"{lang}: {url}")
+            self.assertEqual((int(m["og:image:width"]), int(m["og:image:height"])), PICTURES[rel], lang)
+            self.assertTrue(m.get("og:image:alt", "").strip(), lang)
+            self.assertEqual(m.get("twitter:card"), "summary_large_image", lang)
+        for rel, size in PICTURES.items():
+            data = (ROOT / rel).read_bytes()
+            self.assertEqual(struct.unpack(">II", data[16:24]), size, rel)
+            self.assertLess(len(data), 1024 * 1024, f"{rel}: keep it under 1 MB")
+            self.assertEqual(set(png_chunks(data)) - PNG_CHUNKS_OK, set(), f"{rel}: metadata chunks")
+
+    def test_only_the_site_is_published(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            # without --refresh, --dist only copies (and stops if the pages are out of date)
+            r = subprocess.run([sys.executable, "-I", str(ROOT / "tools" / "build.py"), "--dist", tmp],
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            out = pathlib.Path(tmp)
+            files = {str(f.relative_to(out)) for f in out.rglob("*") if f.is_file()}
+            self.assertIn("index.html", files)
+            self.assertIn("ru/index.html", files)
+            for name in files:
+                self.assertTrue(name in ("index.html", "ru/index.html") or name.startswith("assets/"), name)
+            # every local link and the preview picture of the pages is among the published files
+            site = self.cfg["site"].rstrip("/") + "/"
+            for lang, path in PAGES.items():
+                p = parse(path)
+                for _, _, href in p.hrefs:
+                    if re.match(r"(https?:|mailto:|#)", href):
+                        continue
+                    target = (out / path.relative_to(ROOT)).parent / href
+                    self.assertTrue(target.resolve().is_file(), f"{lang}: {href} is not published")
+                self.assertIn(p.meta["og:image"][len(site):], files, lang)
+
+    def test_preview_template(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r = subprocess.run([sys.executable, "-I", str(ROOT / "tools" / "og.py"), "--html", tmp],
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            names = sorted(f.stem for f in pathlib.Path(tmp).glob("*.html"))
+            self.assertEqual(names, sorted(pathlib.Path(x).stem for x in PICTURES))
+            for f in pathlib.Path(tmp).glob("*.html"):
+                text = f.read_text(encoding="utf-8")
+                self.assertIsNone(re.search(r"\$\{?[a-z_]+\}?", text.replace("$ docker", "")), f.name)
+                self.assertNotRegex(text, r"(https?:)?//[a-z0-9]", f"{f.name}: nothing from other sites")
+                self.assertNotIn("<script", text, f.name)
+                self.assertIn("<svg", text, f"{f.name}: the server rack from src/page.html")
 
     def test_language_and_texts(self):
         en, ru = (PAGES[x].read_text(encoding="utf-8") for x in ("en", "ru"))
