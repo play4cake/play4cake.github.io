@@ -1,0 +1,10 @@
+# Python cache and local previews
+__pycache__/
+*.pyc
+/shots/
+# editor leftovers
+*.bak
+*.old
+*.save
+*~
+*.sw?

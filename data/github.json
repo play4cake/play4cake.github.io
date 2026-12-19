@@ -1,0 +1,203 @@
+{
+  "fetched_at": "2026-12-19",
+  "repos": {
+    "amneziawg-dkms-el10": {
+      "archived": false,
+      "language": "Python",
+      "pushed_at": "2026-12-18",
+      "release": {
+        "date": "2026-12-18",
+        "prerelease": false,
+        "tag": "v1.0.0"
+      },
+      "stars": 0
+    },
+    "container-notify": {
+      "archived": false,
+      "language": "Shell",
+      "pushed_at": "2026-12-16",
+      "release": {
+        "date": "2026-12-16",
+        "prerelease": false,
+        "tag": "v1.1.0"
+      },
+      "stars": 0
+    },
+    "dns-resolver-checker": {
+      "archived": false,
+      "language": "Shell",
+      "pushed_at": "2026-12-16",
+      "release": {
+        "date": "2026-12-16",
+        "prerelease": false,
+        "tag": "v1.0.0"
+      },
+      "stars": 0
+    },
+    "dozzle-agent-socket-proxy": {
+      "archived": false,
+      "language": "Shell",
+      "pushed_at": "2026-12-17",
+      "release": {
+        "date": "2026-12-17",
+        "prerelease": false,
+        "tag": "v1.0.0"
+      },
+      "stars": 0
+    },
+    "elecard-deploy": {
+      "archived": false,
+      "language": "Shell",
+      "pushed_at": "2026-12-16",
+      "release": {
+        "date": "2026-12-16",
+        "prerelease": false,
+        "tag": "v1.0.1"
+      },
+      "stars": 0
+    },
+    "github-notify": {
+      "archived": false,
+      "language": "Python",
+      "pushed_at": "2026-12-17",
+      "release": {
+        "date": "2026-12-17",
+        "prerelease": false,
+        "tag": "v1.0.0"
+      },
+      "stars": 0
+    },
+    "grafana-dashboards-valheim-exporter": {
+      "archived": false,
+      "language": "Python",
+      "pushed_at": "2026-12-16",
+      "release": {
+        "date": "2026-12-16",
+        "prerelease": false,
+        "tag": "v1.0.0"
+      },
+      "stars": 0
+    },
+    "grafana-dashboards-voice-exporter": {
+      "archived": false,
+      "language": "Python",
+      "pushed_at": "2026-12-16",
+      "release": {
+        "date": "2026-12-16",
+        "prerelease": false,
+        "tag": "v1.0.0"
+      },
+      "stars": 0
+    },
+    "image-keeper": {
+      "archived": false,
+      "language": "Python",
+      "pushed_at": "2026-12-18",
+      "release": {
+        "date": "2026-12-18",
+        "prerelease": false,
+        "tag": "v1.0.0"
+      },
+      "stars": 0
+    },
+    "lgsm-killingfloor1-dedicated-achievements-whitelisted": {
+      "archived": false,
+      "language": "Shell",
+      "pushed_at": "2026-12-15",
+      "release": {
+        "date": "2026-12-15",
+        "prerelease": false,
+        "tag": "v0.9.0"
+      },
+      "stars": 1
+    },
+    "lgsm-rust-dedicated-steamdeck-verified-modded": {
+      "archived": false,
+      "language": "C#",
+      "pushed_at": "2026-12-15",
+      "release": {
+        "date": "2026-12-15",
+        "prerelease": false,
+        "tag": "v0.9.0"
+      },
+      "stars": 0
+    },
+    "lgsm-valheim-dedicated-playfab-crossplay-vanila": {
+      "archived": false,
+      "language": "Shell",
+      "pushed_at": "2026-12-18",
+      "release": {
+        "date": "2026-12-18",
+        "prerelease": false,
+        "tag": "v1.0.1"
+      },
+      "stars": 0
+    },
+    "lgsm-zombie-panic-source": {
+      "archived": false,
+      "language": "Shell",
+      "pushed_at": "2026-12-15",
+      "release": {
+        "date": "2026-12-15",
+        "prerelease": false,
+        "tag": "v0.9.0"
+      },
+      "stars": 1
+    },
+    "mangohud-steamdeck-style": {
+      "archived": false,
+      "language": "Shell",
+      "pushed_at": "2026-12-16",
+      "release": {
+        "date": "2026-12-16",
+        "prerelease": false,
+        "tag": "v1.0.0"
+      },
+      "stars": 0
+    },
+    "steamhunters-friends-autoupdater": {
+      "archived": false,
+      "language": "JavaScript",
+      "pushed_at": "2026-12-15",
+      "release": {
+        "date": "2026-12-15",
+        "prerelease": false,
+        "tag": "v2.3.2"
+      },
+      "stars": 0
+    },
+    "telegram-snap-webview-fix": {
+      "archived": false,
+      "language": "Shell",
+      "pushed_at": "2026-12-18",
+      "release": {
+        "date": "2026-12-16",
+        "prerelease": false,
+        "tag": "v1.0.0"
+      },
+      "stars": 0
+    },
+    "valheim-interactive-map": {
+      "archived": false,
+      "language": "Python",
+      "pushed_at": "2026-12-18",
+      "release": {
+        "date": "2026-12-18",
+        "prerelease": false,
+        "tag": "v1.0.0"
+      },
+      "stars": 0
+    },
+    "xfce-panels-gnome-style": {
+      "archived": false,
+      "language": "Shell",
+      "pushed_at": "2026-12-18",
+      "release": {
+        "date": "2026-12-16",
+        "prerelease": false,
+        "tag": "v1.0.1"
+      },
+      "stars": 0
+    }
+  }
+}

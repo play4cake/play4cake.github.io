@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The committed pages match data/ and src/
+        run: python3 -I tools/build.py --check
+      - name: HTML, links and no third-party requests
+        run: python3 -I -m unittest discover -s tests -v
+      - name: ShellCheck
+        run: shellcheck tools/*.sh
+      - name: Secrets audit
+        run: bash tools/audit.sh

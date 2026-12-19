@@ -1,0 +1,214 @@
+{
+  "login": "play4cake",
+  "site": "https://play4cake.github.io",
+  "links": {
+    "github": "https://github.com/play4cake",
+    "steam": "https://steamcommunity.com/id/play4cake"
+  },
+  "sections": [
+    {
+      "id": "game-servers",
+      "emoji": "🎮",
+      "en": "Game servers",
+      "ru": "Игровые серверы",
+      "en_note": "Dedicated servers in containers, built on LinuxGSM, for Docker or Podman.",
+      "ru_note": "Выделенные серверы в контейнерах на основе LinuxGSM, для Docker или Podman.",
+      "projects": [
+        {
+          "repo": "lgsm-valheim-dedicated-playfab-crossplay-vanila",
+          "emoji": "⚔️",
+          "title": "Valheim server",
+          "tags": ["Docker", "Podman", "LinuxGSM", "Crossplay"],
+          "en": "Valheim dedicated server for Docker and Podman: LinuxGSM, PlayFab crossplay, vanilla, Steam achievements work.",
+          "ru": "Выделенный сервер Valheim для Docker и Podman: LinuxGSM, кроссплей PlayFab, без модов, ачивки Steam работают."
+        },
+        {
+          "repo": "lgsm-rust-dedicated-steamdeck-verified-modded",
+          "emoji": "🛢️",
+          "title": "Rust server",
+          "tags": ["Docker", "Podman", "LinuxGSM", "Oxide"],
+          "en": "Rust dedicated server for Docker and Podman: LinuxGSM, Oxide plugin pack, Steam Deck friendly.",
+          "ru": "Выделенный сервер Rust для Docker и Podman: LinuxGSM, набор плагинов Oxide, работает со Steam Deck."
+        },
+        {
+          "repo": "lgsm-killingfloor1-dedicated-achievements-whitelisted",
+          "emoji": "🧟",
+          "title": "Killing Floor 1 server",
+          "tags": ["Docker", "Podman", "LinuxGSM", "Mutators"],
+          "en": "Killing Floor 1 dedicated server for Docker and Podman: LinuxGSM and a mutator preset.",
+          "ru": "Выделенный сервер Killing Floor 1 для Docker и Podman: LinuxGSM и набор мутаторов."
+        },
+        {
+          "repo": "lgsm-zombie-panic-source",
+          "emoji": "🧠",
+          "title": "Zombie Panic! Source server",
+          "tags": ["Docker", "Podman", "LinuxGSM", "SourceMod"],
+          "en": "Zombie Panic! Source dedicated server for Docker and Podman: LinuxGSM, vanilla with achievements or NavBot bots.",
+          "ru": "Выделенный сервер Zombie Panic! Source для Docker и Podman: LinuxGSM, ваниль с ачивками или боты NavBot."
+        }
+      ]
+    },
+    {
+      "id": "for-players",
+      "emoji": "🕹️",
+      "en": "For players",
+      "ru": "Для игроков",
+      "en_note": "Small things for the game itself: a world map, an FPS overlay, achievement hunting.",
+      "ru_note": "Мелочи для самой игры: карта мира, оверлей FPS, охота за ачивками.",
+      "projects": [
+        {
+          "repo": "valheim-interactive-map",
+          "emoji": "🗺️",
+          "title": "Valheim map",
+          "tags": ["Python", "Static page", "EN · RU"],
+          "en": "Map of your Valheim world in one web page, made from the server save: where the Queen and the other bosses are, what is explored.",
+          "ru": "Карта вашего мира Valheim на одной странице, из сохранения сервера: где Королева и другие боссы, что уже исследовано."
+        },
+        {
+          "repo": "mangohud-steamdeck-style",
+          "emoji": "🎮",
+          "title": "MangoHud presets",
+          "tags": ["MangoHud", "Linux gaming", "Configs"],
+          "en": "MangoHud presets in Steam Deck style for a Linux desktop: normal, compact, vertical and only FPS.",
+          "ru": "Пресеты MangoHud в стиле Steam Deck для ПК на Linux: обычный, компактный, вертикальный и только FPS."
+        },
+        {
+          "repo": "steamhunters-friends-autoupdater",
+          "emoji": "🏆",
+          "title": "SteamHunters autoupdater",
+          "tags": ["Chrome extension", "Steam"],
+          "en": "Chrome extension that presses Update on SteamHunters for you and all your friends.",
+          "ru": "Расширение Chrome: само жмёт «Обновить» на SteamHunters для вас и всех друзей."
+        }
+      ]
+    },
+    {
+      "id": "self-hosting",
+      "emoji": "🐳",
+      "en": "Containers and self-hosting",
+      "ru": "Контейнеры и селфхостинг",
+      "en_note": "Tools for a home server: alerts in Telegram, logs from all servers on one page, copies of locally built images.",
+      "ru_note": "Инструменты для домашнего сервера: уведомления в Telegram, логи всех серверов на одной странице, копии локально собранных образов.",
+      "projects": [
+        {
+          "repo": "container-notify",
+          "emoji": "🔔",
+          "title": "Container notify",
+          "tags": ["Bash", "Docker", "Podman", "Telegram"],
+          "en": "Telegram messages when Docker or Podman containers crash, restart, get unhealthy or have a new image.",
+          "ru": "Сообщения в Telegram, когда контейнеры Docker или Podman падают, перезапускаются, становятся unhealthy или для них вышел новый образ."
+        },
+        {
+          "repo": "image-keeper",
+          "emoji": "🧊",
+          "title": "Image keeper",
+          "tags": ["Podman", "Quadlet", "Python", "Telegram"],
+          "en": "Podman Quadlet units never lose a locally built image: copies on disk, loaded back before the unit starts. Telegram alerts.",
+          "ru": "Юниты Podman Quadlet не теряют локально собранный образ: копии на диске, загружаются обратно перед стартом юнита. Уведомления в Telegram."
+        },
+        {
+          "repo": "dozzle-agent-socket-proxy",
+          "emoji": "🪵",
+          "title": "Dozzle agent socket proxy",
+          "tags": ["Dozzle", "Docker", "Podman", "Logs"],
+          "en": "All container logs from all servers on one page: Dozzle hub and agents behind a read-only Docker socket proxy. Docker and Podman.",
+          "ru": "Логи всех контейнеров со всех серверов на одной странице: хаб и агенты Dozzle за прокси сокета Docker, только чтение. Docker и Podman."
+        },
+        {
+          "repo": "github-notify",
+          "emoji": "🐙",
+          "title": "GitHub notify",
+          "tags": ["Python", "Telegram", "Prometheus", "Grafana"],
+          "en": "GitHub events in your Telegram: stars, issues, pull requests, CI, releases. With a Prometheus exporter and a Grafana dashboard.",
+          "ru": "События GitHub в вашем Telegram: звёзды, issues, pull requests, CI, релизы. С экспортером для Prometheus и дашбордом Grafana."
+        },
+        {
+          "repo": "elecard-deploy",
+          "emoji": "📡",
+          "title": "Elecard deploy",
+          "tags": ["systemd", "Docker", "Podman", "Windows"],
+          "en": "Deploy kit for the Elecard Boro probe: systemd, Docker, Podman and a Windows service.",
+          "ru": "Набор для запуска пробника Elecard Boro: systemd, Docker, Podman и служба Windows."
+        }
+      ]
+    },
+    {
+      "id": "grafana",
+      "emoji": "📊",
+      "en": "Grafana dashboards",
+      "ru": "Дашборды Grafana",
+      "en_note": "Prometheus exporters with ready dashboards in English and Russian.",
+      "ru_note": "Экспортеры для Prometheus с готовыми дашбордами на английском и русском.",
+      "projects": [
+        {
+          "repo": "grafana-dashboards-voice-exporter",
+          "emoji": "🎧",
+          "title": "Grafana voice exporter",
+          "tags": ["TeamSpeak 6", "Mumble", "Prometheus"],
+          "en": "TeamSpeak 6 and Mumble statistics in Grafana: who is in voice, sessions, time.",
+          "ru": "Статистика TeamSpeak 6 и Mumble в Grafana: кто в голосе, сессии, время."
+        },
+        {
+          "repo": "grafana-dashboards-valheim-exporter",
+          "emoji": "🛡️",
+          "title": "Grafana Valheim exporter",
+          "tags": ["Valheim", "Crossplay", "Prometheus"],
+          "en": "Valheim server in Grafana, works with crossplay: players, join code, world saves.",
+          "ru": "Сервер Valheim в Grafana, работает с кроссплеем: игроки, код подключения, сейвы мира."
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "emoji": "🌐",
+      "en": "Network",
+      "ru": "Сеть",
+      "en_note": "Find out what your provider does with your traffic, and build a VPN module where the stock one does not compile.",
+      "ru_note": "Узнать, что провайдер делает с трафиком, и собрать модуль VPN там, где стандартный не собирается.",
+      "projects": [
+        {
+          "repo": "dns-resolver-checker",
+          "emoji": "🔎",
+          "title": "DNS resolver checker",
+          "tags": ["sh", "Docker", "Podman", "Telegram"],
+          "en": "Shows how exactly your provider blocks sites: DNS, DPI, IP, 16 KB freeze. Plain sh, Docker and Podman, Telegram alerts.",
+          "ru": "Показывает, как именно провайдер блокирует сайты: DNS, DPI, IP, зависание на 16 КБ. Обычный sh, Docker и Podman, уведомления в Telegram."
+        },
+        {
+          "repo": "amneziawg-dkms-el10",
+          "emoji": "🔐",
+          "title": "AmneziaWG for EL10",
+          "tags": ["DKMS", "Rocky Linux", "RHEL 10"],
+          "en": "AmneziaWG kernel module on RHEL, Rocky, Alma and CentOS Stream 10: a build-time patch for the kernel backports and a DKMS installer.",
+          "ru": "Модуль ядра AmneziaWG на RHEL, Rocky, Alma и CentOS Stream 10: патч под бэкпорты ядра при сборке и установщик DKMS."
+        }
+      ]
+    },
+    {
+      "id": "linux-desktop",
+      "emoji": "🐧",
+      "en": "Linux desktop",
+      "ru": "Linux на ПК",
+      "en_note": "Desktop fixes and looks: a GNOME-style Xfce and a working Telegram on Ubuntu.",
+      "ru_note": "Исправления и внешний вид рабочего стола: Xfce в стиле GNOME и рабочий Telegram на Ubuntu.",
+      "projects": [
+        {
+          "repo": "xfce-panels-gnome-style",
+          "emoji": "🪟",
+          "title": "Xfce panels",
+          "tags": ["Xfce", "Dotfiles", "MX Linux"],
+          "en": "Xfce panels, dock and terminal that look like GNOME: configs and a small script to apply or restore them.",
+          "ru": "Панели, док и терминал Xfce в стиле GNOME: конфиги и небольшой скрипт, который их применяет и возвращает как было."
+        },
+        {
+          "repo": "telegram-snap-webview-fix",
+          "emoji": "✈️",
+          "title": "Telegram snap WebView fix",
+          "tags": ["Ubuntu", "Snap", "No sudo"],
+          "en": "Fixes “Could not initialize WebView” (Mini Apps) in the Telegram Desktop snap on Ubuntu: no sudo, full rollback.",
+          "ru": "Чинит «Could not initialize WebView» (мини-приложения) в snap-версии Telegram Desktop на Ubuntu: без sudo, с откатом."
+        }
+      ]
+    }
+  ]
+}
