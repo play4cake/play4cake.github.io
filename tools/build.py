@@ -4,6 +4,8 @@
   python3 tools/build.py             build the pages from data/projects.json and data/github.json
   python3 tools/build.py --refresh   first save fresh public data from the GitHub REST API to data/github.json
   python3 tools/build.py --check     build in memory and exit 1 if the committed pages are out of date (CI)
+  python3 tools/build.py --dist DIR  copy only the published files (PUBLISH below) to DIR; stops if the pages
+                                     are out of date. With --refresh: fetch, build, then copy (GitHub Actions)
 
 data/projects.json is written by hand: sections, order, titles, EN/RU texts, tags.
 data/github.json is a snapshot: stars, language, last push, latest release. The pages are built only from
@@ -18,6 +20,7 @@ import html
 import json
 import os
 import pathlib
+import shutil
 import string
 import sys
 import urllib.error
@@ -28,6 +31,11 @@ PROJECTS = ROOT / "data" / "projects.json"
 GITHUB = ROOT / "data" / "github.json"
 TEMPLATE = ROOT / "src" / "page.html"
 OUT = {"en": ROOT / "index.html", "ru": ROOT / "ru" / "index.html"}
+# What GitHub Pages serves. Everything else (data, src, tools, tests) stays in the repository only.
+PUBLISH = ("index.html", "ru/index.html", "assets")
+# Link preview pictures, drawn by tools/og.py
+OG_IMAGE = {"en": "assets/og-en.png", "ru": "assets/og-ru.png"}
+OG_SIZE = (1200, 630)
 API = "https://api.github.com"
 
 # Colours GitHub uses for these languages.
@@ -66,6 +74,8 @@ TEXT = {
         "footer_source": "Source of this page",
         "footer_data": "Project data from the GitHub API as of",
         "footer_license": "MIT license",
+        "og_alt": "play4cake: self-hosting, game servers and small tools. Open-source projects in English and Russian.",
+        "og_note": "open source · EN / RU",
     },
     "ru": {
         "og_locale": "ru_RU",
@@ -96,6 +106,8 @@ TEXT = {
         "footer_source": "Исходники этой страницы",
         "footer_data": "Данные о проектах из GitHub API на",
         "footer_license": "лицензия MIT",
+        "og_alt": "play4cake: селфхостинг, игровые серверы и небольшие утилиты. Открытые проекты на русском и английском.",
+        "og_note": "открытый код · RU / EN",
     },
 }
 
@@ -154,7 +166,9 @@ def refresh(cfg):
     for n in sorted(public):
         r = public[n]
         if n not in names and n not in skip and not r.get("fork") and not r.get("archived"):
-            print(f"note: public repo {n} is not on the page yet (add it to data/projects.json)", file=sys.stderr)
+            # in GitHub Actions the note is shown on the run page
+            mark = "::notice::" if os.environ.get("GITHUB_ACTIONS") == "true" else "note: "
+            print(f"{mark}public repo {n} is not on the page yet (add it to data/projects.json)", file=sys.stderr)
     out = {"fetched_at": dt.datetime.now(dt.timezone.utc).date().isoformat(), "repos": {}}
     for n in names:
         r = public[n]
@@ -241,7 +255,10 @@ def render(lang, cfg, gh, tpl):
         "canonical": esc(page_url),
         "url_en": esc(site + "/"),
         "url_ru": esc(site + "/ru/"),
-        "og_image": esc(site + "/assets/banner.png"),
+        "og_image": esc(f"{site}/{OG_IMAGE[lang]}"),
+        "og_width": str(OG_SIZE[0]),
+        "og_height": str(OG_SIZE[1]),
+        "og_alt": esc(t["og_alt"]),
         "og_locale": t["og_locale"],
         "skip": esc(t["skip"]),
         "login": esc(cfg["login"]),
@@ -277,21 +294,40 @@ def render(lang, cfg, gh, tpl):
     return string.Template(tpl).substitute(values)
 
 
+def dist(target):
+    target = pathlib.Path(target).resolve()
+    if target.exists() and any(target.iterdir()):
+        sys.exit(f"{target} is not empty")
+    for item in PUBLISH:
+        src = ROOT / item
+        if src.is_dir():
+            shutil.copytree(src, target / item)
+        else:
+            (target / item).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, target / item)
+    files = sorted(str(f.relative_to(target)) for f in target.rglob("*") if f.is_file())
+    print(f"copied {len(files)} files to {target}: " + ", ".join(files))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    g = ap.add_mutually_exclusive_group()
-    g.add_argument("--refresh", action="store_true", help="fetch fresh data from the GitHub API first")
-    g.add_argument("--check", action="store_true", help="fail if the committed pages are out of date")
+    ap.add_argument("--refresh", action="store_true", help="fetch fresh data from the GitHub API first")
+    ap.add_argument("--check", action="store_true", help="fail if the committed pages are out of date")
+    ap.add_argument("--dist", metavar="DIR", help="copy the published files to DIR")
     a = ap.parse_args()
+    if a.check and (a.refresh or a.dist):
+        ap.error("--check builds in memory only, it does not go with --refresh or --dist")
     cfg = load(PROJECTS)
     if a.refresh:
         refresh(cfg)
     gh = load(GITHUB)
     tpl = TEMPLATE.read_text(encoding="utf-8")
+    # --check, and --dist without --refresh, only compare: the committed pages are never rewritten by them
+    compare = a.check or (a.dist and not a.refresh)
     stale = []
     for lang, path in OUT.items():
         page = render(lang, cfg, gh, tpl)
-        if a.check:
+        if compare:
             if not path.exists() or path.read_text(encoding="utf-8") != page:
                 stale.append(str(path.relative_to(ROOT)))
             continue
@@ -302,6 +338,8 @@ def main():
         sys.exit("out of date, run python3 tools/build.py: " + ", ".join(stale))
     if a.check:
         print("pages are up to date")
+    if a.dist:
+        dist(a.dist)
 
 
 if __name__ == "__main__":
