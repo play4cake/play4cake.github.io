@@ -87,8 +87,8 @@
       "emoji": "🐳",
       "en": "Containers and self-hosting",
       "ru": "Контейнеры и селфхостинг",
-      "en_note": "Tools for a home server: alerts in Telegram, logs from all servers on one page, copies of locally built images.",
-      "ru_note": "Инструменты для домашнего сервера: уведомления в Telegram, логи всех серверов на одной странице, копии локально собранных образов.",
+      "en_note": "Tools for a home server: alerts in Telegram, logs from all servers on one page, copies of locally built images, disk health of home PCs.",
+      "ru_note": "Инструменты для домашнего сервера: уведомления в Telegram, логи всех серверов на одной странице, копии локально собранных образов, здоровье дисков домашних ПК.",
       "projects": [
         {
           "repo": "container-notify",
@@ -121,6 +121,14 @@
           "tags": ["Python", "Telegram", "Prometheus", "Grafana"],
           "en": "GitHub events in your Telegram: stars, issues, pull requests, CI, releases. With a Prometheus exporter and a Grafana dashboard.",
           "ru": "События GitHub в вашем Telegram: звёзды, issues, pull requests, CI, релизы. С экспортером для Prometheus и дашбордом Grafana."
+        },
+        {
+          "repo": "desktop-hdd-stats",
+          "emoji": "💽",
+          "title": "Desktop HDD stats",
+          "tags": ["Python", "SMART", "PostgreSQL", "Grafana"],
+          "en": "SMART of your home Linux PCs in one place: HDD, SSD and NVMe every 10 minutes, a weekly self-test, Telegram alerts, history in PostgreSQL, Prometheus metrics and a Grafana dashboard.",
+          "ru": "SMART домашних Linux-ПК в одном месте: HDD, SSD и NVMe каждые 10 минут, еженедельный самотест, уведомления в Telegram, история в PostgreSQL, метрики Prometheus и дашборд Grafana."
         },
         {
           "repo": "elecard-deploy",
