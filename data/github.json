@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-23",
+  "fetched_at": "2026-12-24",
   "repos": {
     "amneziawg-dkms-el10": {
       "archived": false,
@@ -170,6 +170,17 @@
         "date": "2026-12-16",
         "prerelease": false,
         "tag": "v1.0.0"
+      },
+      "stars": 0
+    },
+    "snapd-daily-cleaner": {
+      "archived": false,
+      "language": "Shell",
+      "pushed_at": "2026-12-23",
+      "release": {
+        "date": "2026-12-23",
+        "prerelease": false,
+        "tag": "v1.2.0"
       },
       "stars": 0
     },
