@@ -112,9 +112,9 @@
       "language": "Python",
       "pushed_at": "2026-12-23",
       "release": {
-        "date": "2026-12-18",
+        "date": "2026-12-23",
         "prerelease": false,
-        "tag": "v1.0.0"
+        "tag": "v1.0.1"
       },
       "stars": 0
     },
