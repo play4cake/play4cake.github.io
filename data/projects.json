@@ -11,8 +11,8 @@
       "emoji": "🎮",
       "en": "Game servers",
       "ru": "Игровые серверы",
-      "en_note": "Dedicated servers in containers, built on LinuxGSM, for Docker or Podman.",
-      "ru_note": "Выделенные серверы в контейнерах на основе LinuxGSM, для Docker или Podman.",
+      "en_note": "Dedicated servers in containers, built on LinuxGSM, for Docker or Podman, and a server plugin for Valheim.",
+      "ru_note": "Выделенные серверы в контейнерах на основе LinuxGSM, для Docker или Podman, и серверный плагин для Valheim.",
       "projects": [
         {
           "repo": "lgsm-valheim-dedicated-playfab-crossplay-vanila",
@@ -45,6 +45,14 @@
           "tags": ["Docker", "Podman", "LinuxGSM", "SourceMod"],
           "en": "Zombie Panic! Source dedicated server for Docker and Podman: LinuxGSM, vanilla with achievements or NavBot bots.",
           "ru": "Выделенный сервер Zombie Panic! Source для Docker и Podman: LinuxGSM, ваниль с ачивками или боты NavBot."
+        },
+        {
+          "repo": "valheim-server-builder",
+          "emoji": "🏰",
+          "title": "Valheim server builder",
+          "tags": ["C#", "BepInEx", "Valheim", "EN · RU"],
+          "en": "Valheim server plugin that places a ready building, thousands of pieces, into the running world: clears the site, levels the ground and can undo it all.",
+          "ru": "Плагин сервера Valheim: ставит готовую постройку на тысячи деталей прямо в работающий мир, расчищает место, выравнивает землю и умеет всё откатить."
         }
       ]
     },
