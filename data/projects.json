@@ -197,8 +197,8 @@
       "emoji": "🐧",
       "en": "Linux desktop",
       "ru": "Linux на ПК",
-      "en_note": "Desktop fixes and looks: a GNOME-style Xfce, Conky skins and a working Telegram on Ubuntu.",
-      "ru_note": "Исправления и внешний вид рабочего стола: Xfce в стиле GNOME, скины Conky и рабочий Telegram на Ubuntu.",
+      "en_note": "Desktop fixes and looks: a GNOME-style Xfce, Conky skins, a snap cleaner and a working Telegram on Ubuntu.",
+      "ru_note": "Исправления и внешний вид рабочего стола: Xfce в стиле GNOME, скины Conky, чистка snap и рабочий Telegram на Ubuntu.",
       "projects": [
         {
           "repo": "xfce-panels-gnome-style",
@@ -215,6 +215,14 @@
           "tags": ["Conky", "Lua", "cairo"],
           "en": "19 Conky skins in Lua and cairo, from a car dashboard to e-paper, plus two MX Linux themes: clock, CPU, memory, GPU, network, VPN and disks.",
           "ru": "19 скинов Conky на Lua и cairo, от приборной панели авто до электронной бумаги, и две темы MX Linux: часы, процессор, память, видеокарта, сеть, VPN и диски."
+        },
+        {
+          "repo": "snapd-daily-cleaner",
+          "emoji": "🧹",
+          "title": "snapd daily cleaner",
+          "tags": ["snap", "systemd", "bash"],
+          "en": "Removes old snap revisions by itself every 3 days: only the disabled ones, the current app and its data stay. A short Telegram report.",
+          "ru": "Сам удаляет старые ревизии snap раз в 3 дня: только отключённые, текущее приложение и его данные остаются. Короткий отчёт в Telegram."
         },
         {
           "repo": "telegram-snap-webview-fix",
