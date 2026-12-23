@@ -197,8 +197,8 @@
       "emoji": "🐧",
       "en": "Linux desktop",
       "ru": "Linux на ПК",
-      "en_note": "Desktop fixes and looks: a GNOME-style Xfce and a working Telegram on Ubuntu.",
-      "ru_note": "Исправления и внешний вид рабочего стола: Xfce в стиле GNOME и рабочий Telegram на Ubuntu.",
+      "en_note": "Desktop fixes and looks: a GNOME-style Xfce, Conky skins and a working Telegram on Ubuntu.",
+      "ru_note": "Исправления и внешний вид рабочего стола: Xfce в стиле GNOME, скины Conky и рабочий Telegram на Ubuntu.",
       "projects": [
         {
           "repo": "xfce-panels-gnome-style",
@@ -207,6 +207,14 @@
           "tags": ["Xfce", "Dotfiles", "MX Linux"],
           "en": "Xfce panels, dock and terminal that look like GNOME: configs and a small script to apply or restore them.",
           "ru": "Панели, док и терминал Xfce в стиле GNOME: конфиги и небольшой скрипт, который их применяет и возвращает как было."
+        },
+        {
+          "repo": "conky-skins",
+          "emoji": "🖥️",
+          "title": "Conky skins",
+          "tags": ["Conky", "Lua", "cairo"],
+          "en": "19 Conky skins in Lua and cairo, from a car dashboard to e-paper, plus two MX Linux themes: clock, CPU, memory, GPU, network, VPN and disks.",
+          "ru": "19 скинов Conky на Lua и cairo, от приборной панели авто до электронной бумаги, и две темы MX Linux: часы, процессор, память, видеокарта, сеть, VPN и диски."
         },
         {
           "repo": "telegram-snap-webview-fix",
