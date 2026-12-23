@@ -87,8 +87,8 @@
       "emoji": "🐳",
       "en": "Containers and self-hosting",
       "ru": "Контейнеры и селфхостинг",
-      "en_note": "Tools for a home server: alerts in Telegram, logs from all servers on one page, copies of locally built images, disk health of home PCs.",
-      "ru_note": "Инструменты для домашнего сервера: уведомления в Telegram, логи всех серверов на одной странице, копии локально собранных образов, здоровье дисков домашних ПК.",
+      "en_note": "Tools for a home server: alerts in Telegram, logs from all servers on one page and copies of locally built images.",
+      "ru_note": "Инструменты для домашнего сервера: уведомления в Telegram, логи всех серверов на одной странице и копии локально собранных образов.",
       "projects": [
         {
           "repo": "container-notify",
@@ -123,14 +123,6 @@
           "ru": "События GitHub в вашем Telegram: звёзды, issues, pull requests, CI, релизы. С экспортером для Prometheus и дашбордом Grafana."
         },
         {
-          "repo": "desktop-hdd-stats",
-          "emoji": "💽",
-          "title": "Desktop HDD stats",
-          "tags": ["Python", "SMART", "PostgreSQL", "Grafana"],
-          "en": "SMART of your home Linux PCs in one place: HDD, SSD and NVMe every 10 minutes, a weekly self-test, Telegram alerts, history in PostgreSQL, Prometheus metrics and a Grafana dashboard.",
-          "ru": "SMART домашних Linux-ПК в одном месте: HDD, SSD и NVMe каждые 10 минут, еженедельный самотест, уведомления в Telegram, история в PostgreSQL, метрики Prometheus и дашборд Grafana."
-        },
-        {
           "repo": "elecard-deploy",
           "emoji": "📡",
           "title": "Elecard deploy",
@@ -145,8 +137,8 @@
       "emoji": "📊",
       "en": "Grafana dashboards",
       "ru": "Дашборды Grafana",
-      "en_note": "Prometheus exporters with ready dashboards in English and Russian.",
-      "ru_note": "Экспортеры для Prometheus с готовыми дашбордами на английском и русском.",
+      "en_note": "Prometheus exporters and disk monitoring with ready dashboards in English and Russian.",
+      "ru_note": "Экспортеры для Prometheus и мониторинг дисков с готовыми дашбордами на английском и русском.",
       "projects": [
         {
           "repo": "grafana-dashboards-voice-exporter",
@@ -163,6 +155,14 @@
           "tags": ["Valheim", "Crossplay", "Prometheus"],
           "en": "Valheim server in Grafana, works with crossplay: players, join code, world saves.",
           "ru": "Сервер Valheim в Grafana, работает с кроссплеем: игроки, код подключения, сейвы мира."
+        },
+        {
+          "repo": "desktop-hdd-stats",
+          "emoji": "💽",
+          "title": "Desktop HDD stats",
+          "tags": ["Python", "SMART", "PostgreSQL", "Grafana"],
+          "en": "SMART of your home Linux PCs in one place: HDD, SSD and NVMe every 10 minutes, a weekly self-test, Telegram alerts, history in PostgreSQL, Prometheus metrics and a Grafana dashboard.",
+          "ru": "SMART домашних Linux-ПК в одном месте: HDD, SSD и NVMe каждые 10 минут, еженедельный самотест, уведомления в Telegram, история в PostgreSQL, метрики Prometheus и дашборд Grafana."
         }
       ]
     },
