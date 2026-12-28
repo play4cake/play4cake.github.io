@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-23",
+  "fetched_at": "2026-12-28",
   "repos": {
     "amneziawg-dkms-el10": {
       "archived": false,
@@ -15,36 +15,36 @@
     "conky-skins": {
       "archived": false,
       "language": "Lua",
-      "pushed_at": "2026-12-23",
+      "pushed_at": "2026-12-28",
       "release": null,
       "stars": 0
     },
     "container-notify": {
       "archived": false,
       "language": "Shell",
-      "pushed_at": "2026-12-16",
+      "pushed_at": "2026-12-28",
       "release": {
-        "date": "2026-12-16",
+        "date": "2026-12-28",
         "prerelease": false,
-        "tag": "v1.1.0"
+        "tag": "v1.3.0"
       },
       "stars": 0
     },
     "desktop-hdd-stats": {
       "archived": false,
       "language": "Python",
-      "pushed_at": "2026-12-23",
+      "pushed_at": "2026-12-28",
       "release": {
-        "date": "2026-12-23",
+        "date": "2026-12-28",
         "prerelease": false,
-        "tag": "v1.2.0"
+        "tag": "v1.4.0"
       },
       "stars": 0
     },
     "dns-resolver-checker": {
       "archived": false,
       "language": "Shell",
-      "pushed_at": "2026-12-16",
+      "pushed_at": "2026-12-27",
       "release": {
         "date": "2026-12-16",
         "prerelease": false,
@@ -55,7 +55,7 @@
     "dozzle-agent-socket-proxy": {
       "archived": false,
       "language": "Shell",
-      "pushed_at": "2026-12-17",
+      "pushed_at": "2026-12-27",
       "release": {
         "date": "2026-12-17",
         "prerelease": false,
@@ -66,7 +66,7 @@
     "elecard-deploy": {
       "archived": false,
       "language": "Shell",
-      "pushed_at": "2026-12-16",
+      "pushed_at": "2026-12-27",
       "release": {
         "date": "2026-12-16",
         "prerelease": false,
@@ -77,18 +77,29 @@
     "github-notify": {
       "archived": false,
       "language": "Python",
-      "pushed_at": "2026-12-20",
+      "pushed_at": "2026-12-28",
       "release": {
-        "date": "2026-12-17",
+        "date": "2026-12-28",
         "prerelease": false,
-        "tag": "v1.0.0"
+        "tag": "v1.4.1"
+      },
+      "stars": 0
+    },
+    "github-nx-notifications": {
+      "archived": false,
+      "language": "Python",
+      "pushed_at": "2026-12-28",
+      "release": {
+        "date": "2026-12-28",
+        "prerelease": false,
+        "tag": "v0.1.1"
       },
       "stars": 0
     },
     "grafana-dashboards-valheim-exporter": {
       "archived": false,
       "language": "Python",
-      "pushed_at": "2026-12-23",
+      "pushed_at": "2026-12-27",
       "release": {
         "date": "2026-12-23",
         "prerelease": false,
@@ -99,7 +110,7 @@
     "grafana-dashboards-voice-exporter": {
       "archived": false,
       "language": "Python",
-      "pushed_at": "2026-12-16",
+      "pushed_at": "2026-12-27",
       "release": {
         "date": "2026-12-16",
         "prerelease": false,
@@ -107,21 +118,54 @@
       },
       "stars": 0
     },
+    "hw-error-notify": {
+      "archived": false,
+      "language": "Python",
+      "pushed_at": "2026-12-27",
+      "release": {
+        "date": "2026-12-27",
+        "prerelease": false,
+        "tag": "v1.1.1"
+      },
+      "stars": 0
+    },
     "image-keeper": {
       "archived": false,
       "language": "Python",
-      "pushed_at": "2026-12-23",
+      "pushed_at": "2026-12-27",
       "release": {
-        "date": "2026-12-23",
+        "date": "2026-12-27",
         "prerelease": false,
-        "tag": "v1.0.1"
+        "tag": "v1.1.0"
+      },
+      "stars": 0
+    },
+    "image-keeper-dockerd": {
+      "archived": false,
+      "language": "Python",
+      "pushed_at": "2026-12-28",
+      "release": {
+        "date": "2026-12-27",
+        "prerelease": false,
+        "tag": "v1.0.0"
+      },
+      "stars": 0
+    },
+    "jobs-feed": {
+      "archived": false,
+      "language": "Python",
+      "pushed_at": "2026-12-28",
+      "release": {
+        "date": "2026-12-28",
+        "prerelease": false,
+        "tag": "v1.4.0"
       },
       "stars": 0
     },
     "lgsm-killingfloor1-dedicated-achievements-whitelisted": {
       "archived": false,
       "language": "Shell",
-      "pushed_at": "2026-12-15",
+      "pushed_at": "2026-12-27",
       "release": {
         "date": "2026-12-15",
         "prerelease": false,
@@ -132,7 +176,7 @@
     "lgsm-rust-dedicated-steamdeck-verified-modded": {
       "archived": false,
       "language": "C#",
-      "pushed_at": "2026-12-15",
+      "pushed_at": "2026-12-27",
       "release": {
         "date": "2026-12-15",
         "prerelease": false,
@@ -143,7 +187,7 @@
     "lgsm-valheim-dedicated-playfab-crossplay-vanila": {
       "archived": false,
       "language": "Shell",
-      "pushed_at": "2026-12-18",
+      "pushed_at": "2026-12-27",
       "release": {
         "date": "2026-12-18",
         "prerelease": false,
@@ -154,7 +198,7 @@
     "lgsm-zombie-panic-source": {
       "archived": false,
       "language": "Shell",
-      "pushed_at": "2026-12-15",
+      "pushed_at": "2026-12-27",
       "release": {
         "date": "2026-12-15",
         "prerelease": false,
@@ -165,7 +209,7 @@
     "mangohud-steamdeck-style": {
       "archived": false,
       "language": "Shell",
-      "pushed_at": "2026-12-16",
+      "pushed_at": "2026-12-27",
       "release": {
         "date": "2026-12-16",
         "prerelease": false,
@@ -176,18 +220,18 @@
     "snapd-daily-cleaner": {
       "archived": false,
       "language": "Shell",
-      "pushed_at": "2026-12-23",
+      "pushed_at": "2026-12-28",
       "release": {
-        "date": "2026-12-23",
+        "date": "2026-12-28",
         "prerelease": false,
-        "tag": "v1.2.0"
+        "tag": "v1.6.0"
       },
       "stars": 0
     },
     "steamhunters-friends-autoupdater": {
       "archived": false,
       "language": "JavaScript",
-      "pushed_at": "2026-12-15",
+      "pushed_at": "2026-12-27",
       "release": {
         "date": "2026-12-15",
         "prerelease": false,
@@ -203,6 +247,17 @@
         "date": "2026-12-16",
         "prerelease": false,
         "tag": "v1.0.0"
+      },
+      "stars": 0
+    },
+    "telegram-visord-notify": {
+      "archived": false,
+      "language": "Python",
+      "pushed_at": "2026-12-28",
+      "release": {
+        "date": "2026-12-28",
+        "prerelease": false,
+        "tag": "v0.4.0"
       },
       "stars": 0
     },
@@ -231,7 +286,7 @@
     "xfce-panels-gnome-style": {
       "archived": false,
       "language": "Shell",
-      "pushed_at": "2026-12-18",
+      "pushed_at": "2026-12-27",
       "release": {
         "date": "2026-12-16",
         "prerelease": false,
