@@ -95,9 +95,17 @@
       "emoji": "🐳",
       "en": "Containers and self-hosting",
       "ru": "Контейнеры и селфхостинг",
-      "en_note": "Tools for a home server: alerts in Telegram, logs from all servers on one page and copies of locally built images.",
-      "ru_note": "Инструменты для домашнего сервера: уведомления в Telegram, логи всех серверов на одной странице и копии локально собранных образов.",
+      "en_note": "Tools for a home server: one gateway for all Telegram alerts, notifiers for containers, GitHub, Nextcloud and hardware errors, logs from all servers on one page, copies of locally built images and a job feed.",
+      "ru_note": "Инструменты для домашнего сервера: один шлюз для всех уведомлений в Telegram, уведомители о контейнерах, GitHub, Nextcloud и аппаратных ошибках, логи всех серверов на одной странице, копии локально собранных образов и лента вакансий.",
       "projects": [
+        {
+          "repo": "telegram-visord-notify",
+          "emoji": "📨",
+          "title": "Telegram visord notify",
+          "tags": ["Python", "Redis", "Telegram", "Grafana"],
+          "en": "One gateway for all your Telegram alerts: a key per client, a bot per host, duplicates and storms merged, Uptime Kuma, Grafana and Beszel webhooks, a relay with a disk queue.",
+          "ru": "Один шлюз для всех уведомлений в Telegram: ключ на клиента, бот на хост, дубли и шторм склеиваются, вебхуки Uptime Kuma, Grafana и Beszel, ретранслятор с очередью на диске."
+        },
         {
           "repo": "container-notify",
           "emoji": "🔔",
@@ -115,6 +123,14 @@
           "ru": "Юниты Podman Quadlet не теряют локально собранный образ: копии на диске, загружаются обратно перед стартом юнита. Уведомления в Telegram."
         },
         {
+          "repo": "image-keeper-dockerd",
+          "emoji": "🐋",
+          "title": "Image keeper for Docker",
+          "tags": ["Docker", "Compose", "Python", "Telegram"],
+          "en": "Docker version of image-keeper: copies of locally built images on disk, loaded back after a prune. Telegram alerts.",
+          "ru": "Версия image-keeper для Docker: копии локально собранных образов на диске, загружаются обратно после prune. Уведомления в Telegram."
+        },
+        {
           "repo": "dozzle-agent-socket-proxy",
           "emoji": "🪵",
           "title": "Dozzle agent socket proxy",
@@ -129,6 +145,30 @@
           "tags": ["Python", "Telegram", "Prometheus", "Grafana"],
           "en": "GitHub events in your Telegram: stars, issues, pull requests, CI, releases. With a Prometheus exporter and a Grafana dashboard.",
           "ru": "События GitHub в вашем Telegram: звёзды, issues, pull requests, CI, релизы. С экспортером для Prometheus и дашбордом Grafana."
+        },
+        {
+          "repo": "github-nx-notifications",
+          "emoji": "☁️",
+          "title": "GitHub + Nextcloud notify",
+          "tags": ["Python", "Nextcloud", "Podman", "Telegram"],
+          "en": "One image for two Telegram notifiers: GitHub events (github-notify) and Nextcloud uploads, deletions and viruses. Plus a daily check of local git repositories.",
+          "ru": "Один образ для двух уведомителей в Telegram: события GitHub (github-notify) и загрузки, удаления и вирусы Nextcloud. Плюс ежедневная сверка локальных git-репо."
+        },
+        {
+          "repo": "hw-error-notify",
+          "emoji": "🩺",
+          "title": "HW error notify",
+          "tags": ["Python", "Kernel", "systemd", "Telegram"],
+          "en": "Kernel hardware errors in Telegram: MCE, EDAC memory, PCIe AER and APEI. A small sandboxed systemd service.",
+          "ru": "Аппаратные ошибки ядра в Telegram: MCE, память EDAC, PCIe AER и APEI. Небольшая служба systemd в песочнице."
+        },
+        {
+          "repo": "jobs-feed",
+          "emoji": "💼",
+          "title": "Jobs feed",
+          "tags": ["Python", "IMAP", "PostgreSQL", "Telegram"],
+          "en": "hh.ru and Avito job alerts from your mailbox to Telegram: one message per vacancy, duplicates merged, stop words, PostgreSQL history.",
+          "ru": "Вакансии hh.ru и Авито из почты в Telegram: одно сообщение на вакансию, дубли склеиваются, стоп-слова, история в PostgreSQL."
         },
         {
           "repo": "elecard-deploy",
