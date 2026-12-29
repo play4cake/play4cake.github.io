@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="110" height="20" viewBox="0 0 110 20" role="img" aria-label="GitHub Pages">
+  <title>GitHub Pages</title>
+  <rect width="22" height="20" fill="#231b4a"/>
+  <rect x="22" width="88" height="20" fill="#1f6f8b"/>
+  <circle cx="11" cy="10" r="6" fill="none" stroke="#ffffff" stroke-width="1.3"/><path d="M5 10 H17 M11 4 C7.5 7.5 7.5 12.5 11 16 C14.5 12.5 14.5 7.5 11 4" fill="none" stroke="#ffffff" stroke-width="1.1"/>
+  <text x="66" y="14" font-family="DejaVu Sans, Verdana, Noto Sans, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" textLength="74" lengthAdjust="spacingAndGlyphs">GitHub Pages</text>
+</svg>
