@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="604" viewBox="0 0 1280 604">
+  <!-- From README.md, tools/build.py and .github/workflows/pages.yml -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1a2e"/><stop offset="0.6" stop-color="#0e2339"/><stop offset="1" stop-color="#0f3a46"/></linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14304a"/><stop offset="1" stop-color="#10263c"/></linearGradient>
+    <linearGradient id="blk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a3b57"/><stop offset="1" stop-color="#16314a"/></linearGradient>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5aa9ff"/><stop offset="1" stop-color="#3fd0c9"/></linearGradient>
+    <linearGradient id="warm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a5a"/><stop offset="1" stop-color="#e2557a"/></linearGradient>
+    <linearGradient id="cool" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5aa9ff"/><stop offset="1" stop-color="#3fd0c9"/></linearGradient>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.2" fill="#b9a8ff" opacity="0.13"/></pattern>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000000" flood-opacity="0.45"/></filter>
+    <marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#7cc4ff"/></marker>
+    <marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ffb84d"/></marker>
+    <marker id="aG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#5ee6a0"/></marker>
+    <marker id="aP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#c49bff"/></marker>
+    <marker id="aR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ff6f7d"/></marker>
+  </defs>
+  <rect width="1280" height="604" rx="16" fill="url(#bg)"/>
+  <rect width="1280" height="604" rx="16" fill="url(#dots)"/>
+  <g font-family="DejaVu Sans, Noto Sans, sans-serif" fill="#f1eeff">
+<text x="40" y="48" font-size="26" font-weight="bold" fill="#ffffff">How the page is published</text>
+<rect x="40" y="58" width="120" height="3" rx="1.5" fill="url(#hdr)"/>
+<text x="40" y="84" font-size="14" fill="#8fb7d6">two JSON files and a template → plain HTML → GitHub Pages</text>
+<rect x="30" y="104" width="350" height="470" rx="13" fill="url(#card)" stroke="#5aa9ff" stroke-opacity="0.8" filter="url(#sh)"/>
+<text x="50" y="134" font-size="17" font-weight="bold" fill="#ffffff">In the repository</text>
+<rect x="46" y="152" width="318" height="80" rx="10" fill="url(#blk)" stroke="#2a5470" filter="url(#sh)"/>
+<circle cx="70" cy="192" r="16" fill="#ffb84d" fill-opacity="0.2"/>
+<text x="70" y="198" font-size="16" text-anchor="middle" fill="#f1eeff"><tspan font-family="Noto Color Emoji, sans-serif">✏️</tspan></text>
+<text x="96" y="179.5" font-size="14.5" font-weight="bold" fill="#ffffff">data/projects.json</text>
+<text x="96" y="197.5" font-size="12.5" fill="#b5d3e6">by hand: sections, order,</text>
+<text x="96" y="214.5" font-size="12.5" fill="#b5d3e6">texts EN and RU, tags</text>
+<rect x="46" y="244" width="318" height="80" rx="10" fill="url(#blk)" stroke="#2a5470" filter="url(#sh)"/>
+<circle cx="70" cy="284" r="16" fill="#c49bff" fill-opacity="0.2"/>
+<text x="70" y="290" font-size="16" text-anchor="middle" fill="#f1eeff"><tspan font-family="Noto Color Emoji, sans-serif">🧱</tspan></text>
+<text x="96" y="280.25" font-size="14.5" font-weight="bold" fill="#ffffff">src/page.html</text>
+<text x="96" y="298.25" font-size="12.5" fill="#b5d3e6">page template</text>
+<rect x="46" y="336" width="318" height="80" rx="10" fill="url(#blk)" stroke="#2a5470" filter="url(#sh)"/>
+<circle cx="70" cy="376" r="16" fill="#26A5E4" fill-opacity="0.2"/>
+<text x="70" y="382" font-size="16" text-anchor="middle" fill="#f1eeff"><tspan font-family="Noto Color Emoji, sans-serif">🎨</tspan></text>
+<text x="96" y="363.5" font-size="14.5" font-weight="bold" fill="#ffffff">assets/</text>
+<text x="96" y="381.5" font-size="12.5" fill="#b5d3e6">style.css, favicon, pictures</text>
+<text x="96" y="398.5" font-size="12.5" fill="#b5d3e6">for link previews</text>
+<rect x="46" y="428" width="318" height="126" rx="10" fill="url(#blk)" stroke="#2a5470" filter="url(#sh)"/>
+<circle cx="70" cy="491" r="16" fill="#7cc4ff" fill-opacity="0.2"/>
+<text x="70" y="497" font-size="16" text-anchor="middle" fill="#f1eeff"><tspan font-family="Noto Color Emoji, sans-serif">🖼️</tspan></text>
+<text x="96" y="461" font-size="14.5" font-weight="bold" fill="#ffffff">tools/og.py</text>
+<text x="96" y="479" font-size="12.5" fill="#b5d3e6">draws the link previews with a</text>
+<text x="96" y="496" font-size="12.5" fill="#b5d3e6">headless Chrome, run by hand:</text>
+<text x="96" y="513" font-size="12.5" fill="#b5d3e6">og-en.png, og-ru.png,</text>
+<text x="96" y="530" font-size="12.5" fill="#b5d3e6">docs/social-preview.png</text>
+<rect x="465" y="104" width="350" height="470" rx="13" fill="url(#card)" stroke="#3fd0c9" stroke-opacity="0.8" filter="url(#sh)"/>
+<text x="485" y="134" font-size="17" font-weight="bold" fill="#ffffff">Workflow Pages</text>
+<rect x="481" y="152" width="318" height="80" rx="10" fill="url(#blk)" stroke="#2a5470" filter="url(#sh)"/>
+<circle cx="505" cy="192" r="16" fill="#7cc4ff" fill-opacity="0.2"/>
+<text x="505" y="198" font-size="16" text-anchor="middle" fill="#f1eeff"><tspan font-family="Noto Color Emoji, sans-serif">🔄</tspan></text>
+<text x="531" y="179.5" font-size="14.5" font-weight="bold" fill="#ffffff">build.py --refresh</text>
+<text x="531" y="197.5" font-size="12.5" fill="#b5d3e6">stars, language, last update,</text>
+<text x="531" y="214.5" font-size="12.5" fill="#b5d3e6">latest release; builds both pages</text>
+<rect x="481" y="258" width="318" height="80" rx="10" fill="url(#blk)" stroke="#2a5470" filter="url(#sh)"/>
+<circle cx="505" cy="298" r="16" fill="#5ee6a0" fill-opacity="0.2"/>
+<text x="505" y="304" font-size="16" text-anchor="middle" fill="#f1eeff"><tspan font-family="Noto Color Emoji, sans-serif">🧪</tspan></text>
+<text x="531" y="285.5" font-size="14.5" font-weight="bold" fill="#ffffff">tests/test_site.py</text>
+<text x="531" y="303.5" font-size="12.5" fill="#b5d3e6">HTML, links, preview pictures,</text>
+<text x="531" y="320.5" font-size="12.5" fill="#b5d3e6">nothing from other sites</text>
+<rect x="481" y="364" width="318" height="80" rx="10" fill="url(#blk)" stroke="#2a5470" filter="url(#sh)"/>
+<circle cx="505" cy="404" r="16" fill="#ffb84d" fill-opacity="0.2"/>
+<text x="505" y="410" font-size="16" text-anchor="middle" fill="#f1eeff"><tspan font-family="Noto Color Emoji, sans-serif">📦</tspan></text>
+<text x="531" y="400.25" font-size="14.5" font-weight="bold" fill="#ffffff">build.py --dist _site</text>
+<text x="531" y="418.25" font-size="12.5" fill="#b5d3e6">only index.html, ru/, assets/</text>
+<rect x="481" y="470" width="318" height="84" rx="10" fill="url(#blk)" stroke="#2a5470" filter="url(#sh)"/>
+<circle cx="505" cy="512" r="16" fill="#c49bff" fill-opacity="0.2"/>
+<text x="505" y="518" font-size="16" text-anchor="middle" fill="#f1eeff"><tspan font-family="Noto Color Emoji, sans-serif">🚀</tspan></text>
+<text x="531" y="499.5" font-size="14.5" font-weight="bold" fill="#ffffff">deploy-pages</text>
+<text x="531" y="517.5" font-size="12.5" fill="#b5d3e6">only from main; a failed check</text>
+<text x="531" y="534.5" font-size="12.5" fill="#b5d3e6">stops it, the site stays as it was</text>
+<path d="M640 232 V256" fill="none" stroke="#7cc4ff" stroke-width="2.4" marker-end="url(#aB)"/>
+<path d="M640 338 V362" fill="none" stroke="#7cc4ff" stroke-width="2.4" marker-end="url(#aB)"/>
+<path d="M640 444 V468" fill="none" stroke="#7cc4ff" stroke-width="2.4" marker-end="url(#aB)"/>
+<rect x="900" y="104" width="350" height="136" rx="13" fill="url(#card)" stroke="#ffb84d" stroke-opacity="0.8" filter="url(#sh)"/>
+<text x="920" y="134" font-size="17" font-weight="bold" fill="#ffffff">GitHub REST API</text>
+<text x="920" y="158" font-size="12.5" fill="#b5d3e6">fresh data on every run</text>
+<text x="920" y="178" font-size="12.5" fill="#b5d3e6">nothing is committed: data/github.json</text>
+<text x="920" y="196" font-size="12.5" fill="#b5d3e6">in the repository is only a snapshot</text>
+<path d="M900 192 H801" fill="none" stroke="#ffb84d" stroke-width="2.4" marker-end="url(#aO)"/>
+<circle cx="850" cy="192" r="11" fill="#ffb84d"/><text x="850" y="196" font-size="12" font-weight="bold" fill="#0b1a2e" text-anchor="middle">1</text>
+<rect x="900" y="270" width="350" height="120" rx="13" fill="url(#card)" stroke="#5ee6a0" stroke-opacity="0.8" filter="url(#sh)"/>
+<text x="920" y="300" font-size="17" font-weight="bold" fill="#ffffff">When it runs</text>
+<text x="920" y="324" font-size="12.5" fill="#b5d3e6">push to main · every day at 04:23 UTC · by hand</text>
+<text x="920" y="344" font-size="12.5" fill="#b5d3e6">a pull request only builds and checks</text>
+<text x="920" y="364" font-size="12" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffe08a">cron: "23 4 * * *"</text>
+<rect x="900" y="420" width="350" height="154" rx="13" fill="url(#card)" stroke="#26A5E4" stroke-opacity="0.8" filter="url(#sh)"/>
+<text x="920" y="450" font-size="17" font-weight="bold" fill="#ffffff">play4cake.github.io</text>
+<text x="920" y="474" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffe08a">/ English</text>
+<text x="920" y="494" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffe08a">/ru/ Russian</text>
+<text x="920" y="520" font-size="12.5" fill="#b5d3e6">plain HTML and CSS: no scripts, no cookies,</text>
+<text x="920" y="538" font-size="12.5" fill="#b5d3e6">nothing is loaded from other sites</text>
+<path d="M380 338 H463" fill="none" stroke="#7cc4ff" stroke-width="2.4" marker-end="url(#aB)"/>
+<path d="M799 512 H898" fill="none" stroke="#5ee6a0" stroke-width="2.4" marker-end="url(#aG)"/>
+<circle cx="850" cy="512" r="11" fill="#5ee6a0"/><text x="850" y="516" font-size="12" font-weight="bold" fill="#0b1a2e" text-anchor="middle">2</text>
+  </g>
+</svg>
