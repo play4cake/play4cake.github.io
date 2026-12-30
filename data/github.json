@@ -114,7 +114,7 @@
     "github-nx-notifications": {
       "archived": false,
       "language": "Python",
-      "pushed_at": "2026-12-29",
+      "pushed_at": "2026-12-30",
       "release": {
         "date": "2026-12-28",
         "prerelease": false,
@@ -160,9 +160,9 @@
       "language": "Python",
       "pushed_at": "2026-12-30",
       "release": {
-        "date": "2026-12-28",
+        "date": "2026-12-30",
         "prerelease": false,
-        "tag": "v1.1.1"
+        "tag": "v1.1.2"
       },
       "stars": 0
     },
@@ -171,9 +171,9 @@
       "language": "Python",
       "pushed_at": "2026-12-30",
       "release": {
-        "date": "2026-12-28",
+        "date": "2026-12-30",
         "prerelease": false,
-        "tag": "v1.0.1"
+        "tag": "v1.0.2"
       },
       "stars": 0
     },
@@ -235,7 +235,7 @@
     "mangohud-steamdeck-style": {
       "archived": false,
       "language": "Shell",
-      "pushed_at": "2026-12-29",
+      "pushed_at": "2026-12-30",
       "release": {
         "date": "2026-12-16",
         "prerelease": false,
@@ -290,7 +290,7 @@
     "valheim-interactive-map": {
       "archived": false,
       "language": "Python",
-      "pushed_at": "2026-12-29",
+      "pushed_at": "2026-12-30",
       "release": {
         "date": "2026-12-18",
         "prerelease": false,
@@ -306,6 +306,17 @@
         "date": "2026-12-23",
         "prerelease": false,
         "tag": "v0.1.1"
+      },
+      "stars": 0
+    },
+    "ventoy-black-theme": {
+      "archived": false,
+      "language": "Shell",
+      "pushed_at": "2026-12-30",
+      "release": {
+        "date": "2026-12-30",
+        "prerelease": false,
+        "tag": "v0.1.0"
       },
       "stars": 0
     },

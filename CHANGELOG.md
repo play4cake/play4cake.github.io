@@ -4,7 +4,7 @@ The page has no releases: every merge to `main` is published.
 
 ## 2026-12-30
 
-- Added ak820-pro-tool and games-notify.
+- Added ak820-pro-tool, games-notify and ventoy-black-theme.
 - `SECURITY.md` and this file.
 
 ## 2026-12-28

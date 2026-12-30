@@ -289,6 +289,14 @@
           "ru": "Часы и таймер сна клавиатуры Ajazz AK820 Pro из Linux, Windows и macOS, без программы производителя."
         },
         {
+          "repo": "ventoy-black-theme",
+          "emoji": "💽",
+          "title": "Ventoy black theme",
+          "tags": ["Ventoy", "Bash", "PowerShell", "Linux", "Windows"],
+          "en": "Dark theme for the Ventoy boot menu, with installers for Linux and Windows that keep your other Ventoy settings.",
+          "ru": "Тёмная тема загрузочного меню Ventoy и установщики для Linux и Windows, остальные настройки Ventoy сохраняются."
+        },
+        {
           "repo": "telegram-snap-webview-fix",
           "emoji": "✈️",
           "title": "Telegram snap WebView fix",
