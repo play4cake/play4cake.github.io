@@ -1,8 +1,8 @@
-# Python cache and local previews
+# Python cache and local previews · кэш Python и местные снимки для просмотра
 __pycache__/
 *.pyc
 /shots/
-# editor leftovers
+# editor leftovers · остатки редакторов
 *.bak
 *.old
 *.save

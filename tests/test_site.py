@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Checks for the built pages. Standard library only: python3 -m unittest discover -s tests -v"""
+"""EN: Checks for the built pages. Standard library only: python3 -m unittest discover -s tests -v
+RU: Проверки собранных страниц. Только стандартная библиотека: python3 -m unittest discover -s tests -v
+"""
 import html.parser
 import json
 import pathlib
@@ -12,17 +14,22 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = {"en": ROOT / "index.html", "ru": ROOT / "ru" / "index.html"}
-# preview pictures: file -> size; og-*.png are published, docs/social-preview.png is uploaded to GitHub by hand
+# EN: preview pictures: file -> size; og-*.png are published, docs/social-preview.png is uploaded to GitHub by hand
+# RU: картинки для превью: файл -> размер; og-*.png публикуются, docs/social-preview.png загружается на GitHub вручную
 PICTURES = {"assets/og-en.png": (1200, 630), "assets/og-ru.png": (1200, 630), "docs/social-preview.png": (1280, 640)}
-# only the image itself, no text or other metadata chunks
+# EN: only the image itself, no text or other metadata chunks
+# RU: только сама картинка, без текстовых и других блоков метаданных
 PNG_CHUNKS_OK = {b"IHDR", b"PLTE", b"tRNS", b"IDAT", b"IEND"}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr",
-        # SVG elements written as <x .../> are self-closed by the parser callback below
+        # EN: SVG elements written as <x .../> are self-closed by the parser callback below
+        # RU: элементы SVG вида <x .../> закрываются сами, их разбирает отдельный метод ниже
         }
 
 
 class Tags(html.parser.HTMLParser):
-    """Collects tags, ids, links and checks that every opened element is closed in order."""
+    """EN: Collects tags, ids, links and checks that every opened element is closed in order.
+    RU: Собирает теги, id, ссылки и проверяет, что каждый открытый элемент закрыт по порядку.
+    """
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -113,7 +120,8 @@ class Site(unittest.TestCase):
                     self.assertIn(h[1:], p.ids, f"{lang}: {h}")
 
     def test_nothing_is_loaded_from_other_sites(self):
-        # Only plain links may point outside; styles, icons, images and scripts stay local.
+        # EN: Only plain links may point outside; styles, icons, images and scripts stay local.
+        # RU: Наружу могут вести только обычные ссылки; стили, значки, картинки и скрипты остаются местными.
         for lang, path in PAGES.items():
             text = path.read_text(encoding="utf-8")
             p = parse(path)
@@ -160,7 +168,8 @@ class Site(unittest.TestCase):
 
     def test_only_the_site_is_published(self):
         with tempfile.TemporaryDirectory() as tmp:
-            # without --refresh, --dist only copies (and stops if the pages are out of date)
+            # EN: without --refresh, --dist only copies (and stops if the pages are out of date)
+            # RU: без --refresh параметр --dist только копирует (и останавливается, если страницы устарели)
             r = subprocess.run([sys.executable, "-I", str(ROOT / "tools" / "build.py"), "--dist", tmp],
                                capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
@@ -170,7 +179,8 @@ class Site(unittest.TestCase):
             self.assertIn("ru/index.html", files)
             for name in files:
                 self.assertTrue(name in ("index.html", "ru/index.html") or name.startswith("assets/"), name)
-            # every local link and the preview picture of the pages is among the published files
+            # EN: every local link and the preview picture of the pages is among the published files
+            # RU: каждая местная ссылка и картинка превью страниц есть среди опубликованных файлов
             site = self.cfg["site"].rstrip("/") + "/"
             for lang, path in PAGES.items():
                 p = parse(path)
