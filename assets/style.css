@@ -1,4 +1,6 @@
-/* play4cake.github.io — colours from the profile banner (docs/banner.svg in play4cake/play4cake). */
+/* EN: play4cake.github.io: colours from the profile banner (docs/banner.svg in play4cake/play4cake).
+ * RU: play4cake.github.io: цвета с баннера профиля (docs/banner.svg в play4cake/play4cake).
+ */
 :root {
   --bg: #0b1a2e;
   --bg-2: #0f2f45;
@@ -26,7 +28,9 @@ body {
   color: var(--text);
   background: var(--bg);
 }
-/* Fixed gradient and a faint grid, like the banner. A pseudo-element keeps it still on phones too. */
+/* EN: Fixed gradient and a faint grid, like the banner. A pseudo-element keeps it still on phones too.
+ * RU: Неподвижный градиент и едва заметная сетка, как на баннере. С псевдоэлементом фон не движется и на телефонах.
+ */
 body::before {
   content: "";
   position: fixed;
@@ -51,7 +55,7 @@ a:hover { color: #8cc3ff; }
 }
 .skip:focus { top: 12px; }
 
-/* ---------- top bar */
+/* --- top bar · верхняя полоса --- */
 .top {
   position: sticky; top: 0; z-index: 5;
   background: rgba(11, 26, 46, .72);
@@ -71,7 +75,7 @@ a:hover { color: #8cc3ff; }
 .top__nav a:hover { color: var(--text); background: rgba(90, 168, 255, .1); }
 .top__nav .lang-switch { font-family: var(--mono); font-weight: 700; border-color: var(--line); }
 
-/* ---------- hero */
+/* --- hero · первый экран --- */
 .hero { position: relative; padding: 64px 0 56px; }
 .hero__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 40px; align-items: center; }
 .hero__kicker { margin: 0 0 6px; font: 1.05rem var(--mono); color: var(--blue); opacity: .9; }
@@ -108,7 +112,7 @@ a:hover { color: #8cc3ff; }
 .stats li:last-child b { font-size: 1.15rem; line-height: 1.75rem; }
 .stats span { color: var(--muted); font-size: .88rem; }
 
-/* ---------- sections */
+/* --- sections · разделы --- */
 .toc { margin: 8px 0 8px; }
 .toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .toc a {
@@ -146,7 +150,9 @@ a:hover { color: #8cc3ff; }
 .card__emoji { font-size: 1.5rem; line-height: 1; flex: none; }
 .card__title { margin: 0; font-size: 1.08rem; line-height: 1.3; min-width: 0; }
 .card__title a { color: var(--text); text-decoration: none; }
-/* The whole card is one link: the title link covers the card. */
+/* EN: The whole card is one link: the title link covers the card.
+ * RU: Вся карточка это одна ссылка: ссылка из заголовка накрывает карточку.
+ */
 .card__title a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
 .card__title a:focus-visible { outline: none; }
 .card__title a:focus-visible::after { outline: 2px solid var(--teal); outline-offset: 2px; }
@@ -174,11 +180,11 @@ a:hover { color: #8cc3ff; }
 .stars { color: #f3d36b; }
 .upd { margin-left: auto; }
 
-/* ---------- footer */
+/* --- footer · подвал --- */
 .foot { margin-top: 64px; padding: 28px 0 36px; border-top: 1px solid var(--line); background: rgba(11, 26, 46, .45); color: var(--muted); font-size: .9rem; }
 .foot__row p { margin: 4px 0; }
 
-/* ---------- small screens */
+/* --- small screens · маленькие экраны --- */
 @media (max-width: 860px) {
   .hero { padding: 40px 0 48px; }
   .hero__grid { grid-template-columns: 1fr; gap: 24px; }

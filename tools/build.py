@@ -1,18 +1,32 @@
 #!/usr/bin/env python3
-"""Build the play4cake.github.io pages: index.html (English) and ru/index.html (Russian).
+"""EN: Build the play4cake.github.io pages: index.html (English) and ru/index.html (Russian).
 
-  python3 tools/build.py             build the pages from data/projects.json and data/github.json
-  python3 tools/build.py --refresh   first save fresh public data from the GitHub REST API to data/github.json
-  python3 tools/build.py --check     build in memory and exit 1 if the committed pages are out of date (CI)
-  python3 tools/build.py --dist DIR  copy only the published files (PUBLISH below) to DIR; stops if the pages
-                                     are out of date. With --refresh: fetch, build, then copy (GitHub Actions)
+    python3 tools/build.py             build the pages from data/projects.json and data/github.json
+    python3 tools/build.py --refresh   first save fresh public data from the GitHub REST API to data/github.json
+    python3 tools/build.py --check     build in memory and exit 1 if the committed pages are out of date (CI)
+    python3 tools/build.py --dist DIR  copy only the published files (PUBLISH below) to DIR; stops if the pages
+                                       are out of date. With --refresh: fetch, build, then copy (GitHub Actions)
 
-data/projects.json is written by hand: sections, order, titles, EN/RU texts, tags.
-data/github.json is a snapshot: stars, language, last push, latest release. The pages are built only from
-these two files, so the same data always gives the same HTML.
+  data/projects.json is written by hand: sections, order, titles, EN/RU texts, tags.
+  data/github.json is a snapshot: stars, language, last push, latest release. The pages are built only from
+  these two files, so the same data always gives the same HTML.
 
-Standard library only. GITHUB_TOKEN is optional: without it the API allows 60 requests per hour, a refresh
-needs one request plus one per project.
+  Standard library only. GITHUB_TOKEN is optional: without it the API allows 60 requests per hour, a refresh
+  needs one request plus one per project.
+RU: Собирает страницы play4cake.github.io: index.html (английская) и ru/index.html (русская).
+
+    python3 tools/build.py             собрать страницы из data/projects.json и data/github.json
+    python3 tools/build.py --refresh   сначала сохранить свежие публичные данные из GitHub REST API в data/github.json
+    python3 tools/build.py --check     собрать в памяти и выйти с кодом 1, если страницы в репо устарели (CI)
+    python3 tools/build.py --dist DIR  скопировать в DIR только публикуемые файлы (PUBLISH ниже); останавливается,
+                                       если страницы устарели. С --refresh: скачать, собрать, скопировать (GitHub Actions)
+
+  data/projects.json пишется вручную: разделы, порядок, названия, тексты EN/RU, теги.
+  data/github.json это снимок: звёзды, язык, последний push, последний релиз. Страницы собираются только из
+  этих двух файлов, поэтому из одних и тех же данных всегда получается один и тот же HTML.
+
+  Только стандартная библиотека. GITHUB_TOKEN необязателен: без него API даёт 60 запросов в час, а обновлению
+  нужен один запрос плюс по одному на проект.
 """
 import argparse
 import datetime as dt
@@ -31,14 +45,17 @@ PROJECTS = ROOT / "data" / "projects.json"
 GITHUB = ROOT / "data" / "github.json"
 TEMPLATE = ROOT / "src" / "page.html"
 OUT = {"en": ROOT / "index.html", "ru": ROOT / "ru" / "index.html"}
-# What GitHub Pages serves. Everything else (data, src, tools, tests) stays in the repository only.
+# EN: What GitHub Pages serves. Everything else (data, src, tools, tests) stays in the repository only.
+# RU: Что отдаёт GitHub Pages. Всё остальное (data, src, tools, tests) остаётся только в репозитории.
 PUBLISH = ("index.html", "ru/index.html", "assets")
-# Link preview pictures, drawn by tools/og.py
+# EN: Link preview pictures, drawn by tools/og.py
+# RU: Картинки для превью ссылок, их рисует tools/og.py
 OG_IMAGE = {"en": "assets/og-en.png", "ru": "assets/og-ru.png"}
 OG_SIZE = (1200, 630)
 API = "https://api.github.com"
 
-# Colours GitHub uses for these languages.
+# EN: Colours GitHub uses for these languages.
+# RU: Цвета, которыми GitHub обозначает эти языки.
 LANG_COLORS = {"Shell": "#89e051", "Python": "#3572a5", "JavaScript": "#f1e05a", "C#": "#178600",
                "HTML": "#e34c26", "CSS": "#663399", "Go": "#00add8", "Rust": "#dea584"}
 MONTHS = {"en": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(),
@@ -135,7 +152,7 @@ def wanted_repos(cfg):
     return names
 
 
-# ---------- refresh: GitHub REST API -> data/github.json
+# --- refresh: GitHub REST API -> data/github.json · обновление: GitHub REST API -> data/github.json ---
 
 def api(path):
     req = urllib.request.Request(API + path, headers={
@@ -145,7 +162,8 @@ def api(path):
     })
     auth = os.environ.get("GITHUB_TOKEN", "").strip()
     if auth:
-        # not sent again if GitHub redirects the request
+        # EN: not sent again if GitHub redirects the request
+        # RU: не отправляется повторно, если GitHub перенаправит запрос
         req.add_unredirected_header("Authorization", "Bearer " + auth)
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
@@ -166,7 +184,8 @@ def refresh(cfg):
     for n in sorted(public):
         r = public[n]
         if n not in names and n not in skip and not r.get("fork") and not r.get("archived"):
-            # in GitHub Actions the note is shown on the run page
+            # EN: in GitHub Actions the note is shown on the run page
+            # RU: в GitHub Actions это сообщение видно на странице запуска
             mark = "::notice::" if os.environ.get("GITHUB_ACTIONS") == "true" else "note: "
             print(f"{mark}public repo {n} is not on the page yet (add it to data/projects.json)", file=sys.stderr)
     out = {"fetched_at": dt.datetime.now(dt.timezone.utc).date().isoformat(), "repos": {}}
@@ -185,7 +204,7 @@ def refresh(cfg):
     print(f"saved {GITHUB.relative_to(ROOT)}: {len(names)} repos, {out['fetched_at']}")
 
 
-# ---------- build: data -> HTML
+# --- build: data -> HTML · сборка: данные -> HTML ---
 
 def card(p, info, cfg, lang):
     t = TEXT[lang]
@@ -241,7 +260,8 @@ def render(lang, cfg, gh, tpl):
             f' <span class="group__n">{n}</span></h2>\n'
             f'  <p class="group__note">{esc(s[lang + "_note"])}</p>\n'
             '</div>\n'
-            # 2 or 4 cards: two per row on wide screens, so no card is left alone on the last row
+            # EN: 2 or 4 cards: two per row on wide screens, so no card is left alone on the last row
+            # RU: 2 или 4 карточки: по две в ряд на широких экранах, чтобы в последнем ряду не оставалась одна
             f'<div class="{"cards cards--pairs" if n in (2, 4) else "cards"}">\n{cards}\n</div>\n'
             '</section>'
         )
@@ -310,7 +330,7 @@ def dist(target):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=__doc__[4:].split("\n\n")[0])
     ap.add_argument("--refresh", action="store_true", help="fetch fresh data from the GitHub API first")
     ap.add_argument("--check", action="store_true", help="fail if the committed pages are out of date")
     ap.add_argument("--dist", metavar="DIR", help="copy the published files to DIR")
@@ -322,7 +342,8 @@ def main():
         refresh(cfg)
     gh = load(GITHUB)
     tpl = TEMPLATE.read_text(encoding="utf-8")
-    # --check, and --dist without --refresh, only compare: the committed pages are never rewritten by them
+    # EN: --check, and --dist without --refresh, only compare: the committed pages are never rewritten by them
+    # RU: --check и --dist без --refresh только сравнивают: страницы в репо они никогда не переписывают
     compare = a.check or (a.dist and not a.refresh)
     stale = []
     for lang, path in OUT.items():

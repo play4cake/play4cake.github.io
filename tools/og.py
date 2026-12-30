@@ -1,18 +1,32 @@
 #!/usr/bin/env python3
-"""Draw the link preview pictures from src/og.html with a headless Chrome or Chromium.
+"""EN: Draw the link preview pictures from src/og.html with a headless Chrome or Chromium.
 
-  python3 tools/og.py --html DIR    only write the filled-in pages to DIR (no browser needed)
-  python3 tools/og.py               write the pages to a temporary folder and take the screenshots
+    python3 tools/og.py --html DIR    only write the filled-in pages to DIR (no browser needed)
+    python3 tools/og.py               write the pages to a temporary folder and take the screenshots
 
-Pictures (committed, so neither the site build nor CI needs a browser):
-  assets/og-en.png, assets/og-ru.png   1200x630, the preview Telegram, Discord, Slack and others show
-                                       for https://play4cake.github.io/ and /ru/
-  docs/social-preview.png              1280x640, for the repository page on GitHub: upload it by hand
-                                       in Settings -> General -> Social preview
+  Pictures (committed, so neither the site build nor CI needs a browser):
+    assets/og-en.png, assets/og-ru.png   1200x630, the preview Telegram, Discord, Slack and others show
+                                         for https://play4cake.github.io/ and /ru/
+    docs/social-preview.png              1280x640, for the repository page on GitHub: upload it by hand
+                                         in Settings -> General -> Social preview
 
-Texts and section names come from tools/build.py and data/projects.json, the server rack from src/page.html.
-Run it again after changing those. Set CHROME=/path/to/browser if it is not found on PATH.
-The screenshots are saved without metadata: only the IHDR, IDAT and IEND chunks are kept.
+  Texts and section names come from tools/build.py and data/projects.json, the server rack from src/page.html.
+  Run it again after changing those. Set CHROME=/path/to/browser if it is not found on PATH.
+  The screenshots are saved without metadata: only the chunks of the image itself are kept.
+RU: Рисует картинки для превью ссылок из src/og.html в Chrome или Chromium без окна.
+
+    python3 tools/og.py --html DIR    только записать заполненные страницы в DIR (браузер не нужен)
+    python3 tools/og.py               записать страницы во временную папку и сделать снимки
+
+  Картинки (лежат в репо, поэтому ни сборке сайта, ни CI браузер не нужен):
+    assets/og-en.png, assets/og-ru.png   1200x630, превью, которое показывают Telegram, Discord, Slack и другие
+                                         для https://play4cake.github.io/ и /ru/
+    docs/social-preview.png              1280x640, для страницы репозитория на GitHub: загрузите её вручную
+                                         в Settings -> General -> Social preview
+
+  Тексты и названия разделов берутся из tools/build.py и data/projects.json, серверная стойка из src/page.html.
+  После их изменения запустите снова. Если браузера нет в PATH, задайте CHROME=/path/to/browser.
+  Снимки сохраняются без метаданных: остаются только блоки самой картинки.
 """
 import argparse
 import importlib.util
@@ -29,7 +43,8 @@ import zlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "src" / "og.html"
-# name: (language, width, height, output file)
+# EN: name: (language, width, height, output file)
+# RU: имя: (язык, ширина, высота, файл результата)
 PICTURES = {
     "og-en": ("en", 1200, 630, ROOT / "assets" / "og-en.png"),
     "og-ru": ("ru", 1200, 630, ROOT / "assets" / "og-ru.png"),
@@ -39,7 +54,8 @@ BROWSERS = ("google-chrome", "google-chrome-stable", "chromium", "chromium-brows
 
 
 def load_build():
-    # build.py holds the texts; loaded by path so that `python3 -I` works too
+    # EN: build.py holds the texts; loaded by path so that `python3 -I` works too
+    # RU: тексты лежат в build.py; загружается по пути, чтобы работал и `python3 -I`
     spec = importlib.util.spec_from_file_location("build", ROOT / "tools" / "build.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -88,7 +104,9 @@ def png_size(data):
 
 
 def clean_png(data):
-    """Keep only the image itself (IHDR, PLTE and tRNS if any, IDAT, IEND) and recompress it at the highest level."""
+    """EN: Keep only the image itself (IHDR, PLTE and tRNS if any, IDAT, IEND) and recompress it at the highest level.
+    RU: Оставляет только саму картинку (IHDR, PLTE и tRNS, если есть, IDAT, IEND) и пережимает её на высшем уровне.
+    """
     pos, ihdr, palette, idat = 8, None, [], b""
     while pos < len(data):
         n, kind = struct.unpack(">I4s", data[pos:pos + 8])
@@ -128,7 +146,7 @@ def shoot(browser, html_path, w, h, out):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=__doc__[4:].split("\n\n")[0])
     ap.add_argument("--html", metavar="DIR", help="only write the filled-in pages to DIR")
     a = ap.parse_args()
     filled = pages()

@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
-# Renders docs/*.svg to PNG with headless Chrome (no network, local fonts only).
-# Usage: tools/render-images.sh   (needs google-chrome or chromium)
-# The files in docs/ are only for README.md: the site publishes index.html, ru/ and assets/ (tools/build.py).
-# docs/badges/*.svg are used as SVG and are not rendered.
+# EN: Renders docs/*.svg to PNG with headless Chrome (no network, local fonts only).
+#   Usage: tools/render-images.sh   (needs google-chrome or chromium)
+#   The files in docs/ are only for README.md: the site publishes index.html, ru/ and assets/ (tools/build.py).
+#   docs/badges/*.svg are used as SVG and are not rendered.
+# RU: Рисует PNG из docs/*.svg в Chrome без окна (без сети, только местные шрифты).
+#   Запуск: tools/render-images.sh   (нужен google-chrome или chromium)
+#   Файлы в docs/ нужны только для README.md: сайт публикует index.html, ru/ и assets/ (tools/build.py).
+#   docs/badges/*.svg используются как SVG и не рисуются.
 set -euo pipefail
 cd "$(dirname "$0")/../docs"
 CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
