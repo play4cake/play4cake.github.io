@@ -52,7 +52,9 @@ The page is plain HTML and CSS. No scripts, no cookies, no trackers, nothing is 
 | `.github/workflows/pages.yml` | Publishes the site to GitHub Pages |
 | `tools/render-images.sh` | Draws `docs/how-it-works.png` for this README. The pictures in `docs/` are not published on the site |
 
-**Publishing.** The `Pages` workflow fetches fresh stars and releases from the GitHub API, builds the pages, runs the checks and publishes only `index.html`, `ru/` and `assets/`. It runs after every push to `main`, every day at 04:23 UTC and on demand (Actions → Pages → Run workflow). Nothing is committed: `data/github.json` in the repository is a snapshot, the live site gets fresh data. If the API or a check fails, nothing is published and the site stays as it was.
+**Publishing.** The `Pages` workflow fetches fresh stars and releases from the GitHub API, builds the pages, runs the checks and publishes only `index.html`, `ru/` and `assets/`. It runs after every push to `main`, every day at 04:23 UTC and on demand (Actions → Pages → Run workflow).
+
+Nothing is committed: `data/github.json` in the repository is a snapshot, the live site gets fresh data. If the API or a check fails, nothing is published and the site stays as it was.
 
 One-time setting for this: Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 
@@ -64,23 +66,35 @@ GitHub turns off scheduled workflows in a public repository after 60 days withou
 
 ## ✏️ Change the page
 
+**Texts, order, a new project.** Edit `data/projects.json`, then build the pages:
+
 ```bash
-# texts, order, a new project: edit data/projects.json, then
 python3 tools/build.py
+```
 
-# fresh stars and releases from GitHub (60 requests per hour without a token)
+**Fresh stars and releases** from GitHub:
+
+```bash
 python3 tools/build.py --refresh
+```
 
-# preview pictures, after changing texts, sections or src/og.html (needs Chrome or Chromium)
+Without a token GitHub allows 60 requests per hour. `--refresh` also prints the public repositories that are not on the page yet.
+
+**Preview pictures,** after changing texts, sections or `src/og.html`:
+
+```bash
 python3 tools/og.py
+```
 
-# checks, the same as in CI
+This needs Chrome or Chromium.
+
+**Checks,** the same as in CI:
+
+```bash
 python3 tools/build.py --check
 python3 -m unittest discover -s tests -v
 bash tools/audit.sh
 ```
-
-`--refresh` also prints the public repositories that are not on the page yet.
 
 <a id="en-license"></a>
 
@@ -98,7 +112,7 @@ bash tools/audit.sh
 
 Исходники **[play4cake.github.io](https://play4cake.github.io/ru/)**: одна страница со всеми моими открытыми проектами по темам, на русском и [английском](https://play4cake.github.io). Игровые серверы, инструменты для селфхостинга, дашборды Grafana и исправления для Linux на ПК.
 
-Страница — обычные HTML и CSS. Без скриптов, cookies и счётчиков, ничего не грузится с других сайтов.
+Страница сделана на обычных HTML и CSS. Без скриптов, cookies и счётчиков, ничего не грузится с других сайтов.
 
 <p align="center"><a href="https://play4cake.github.io/ru/"><img src="docs/page-ru.png" alt="Скриншот русской страницы: шапка, число проектов, релизов и звёзд, список разделов, первые карточки проектов" width="85%"></a><br><sub>Скриншот страницы, данные на 28 декабря 2026</sub></p>
 
@@ -121,35 +135,49 @@ bash tools/audit.sh
 | `.github/workflows/pages.yml` | Публикует сайт на GitHub Pages |
 | `tools/render-images.sh` | Рисует `docs/how-it-works.png` для этого README. Картинки из `docs/` на сайт не попадают |
 
-**Публикация.** Workflow `Pages` берёт свежие звёзды и релизы из GitHub API, собирает страницы, прогоняет проверки и публикует только `index.html`, `ru/` и `assets/`. Запускается после каждого push в `main`, каждый день в 04:23 UTC и вручную (Actions → Pages → Run workflow). Ничего не коммитится: `data/github.json` в репозитории — снимок, а на живой сайт идут свежие данные. Если API или проверка упадут, ничего не публикуется и сайт остаётся как был.
+**Публикация.** Workflow `Pages` берёт свежие звёзды и релизы из GitHub API, собирает страницы, прогоняет проверки и публикует только `index.html`, `ru/` и `assets/`. Запускается после каждого push в `main`, каждый день в 04:23 UTC и вручную (Actions → Pages → Run workflow).
+
+Ничего не коммитится: в репозитории лежит снимок `data/github.json`, а на живой сайт идут свежие данные. Если API или проверка упадут, ничего не публикуется и сайт остаётся как был.
 
 Для этого один раз выставлено: Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 
-GitHub выключает расписание в публичном репозитории, если в нём 60 дней не было активности, и присылает об этом письмо. Включить обратно — **Enable workflow** на вкладке Actions.
+GitHub выключает расписание в публичном репозитории, если в нём 60 дней не было активности, и присылает об этом письмо. Кнопка **Enable workflow** на вкладке Actions включает его обратно.
 
-**Превью ссылок.** Telegram, Discord и другие показывают `assets/og-ru.png` или `assets/og-en.png`, смотря какая страница. `docs/social-preview.png` — для ссылок на этот репозиторий на GitHub: загружается в Settings → General → Social preview.
+**Превью ссылок.** Telegram, Discord и другие показывают `assets/og-ru.png` или `assets/og-en.png`, смотря какая страница. `docs/social-preview.png` нужна для ссылок на этот репозиторий на GitHub: загрузите её в Settings → General → Social preview.
 
 <a id="ru-change"></a>
 
 ## ✏️ Как поменять страницу
 
+**Тексты, порядок, новый проект.** Поправьте `data/projects.json`, затем соберите страницы:
+
 ```bash
-# тексты, порядок, новый проект: правим data/projects.json, затем
 python3 tools/build.py
+```
 
-# свежие звёзды и релизы с GitHub (без токена — 60 запросов в час)
+**Свежие звёзды и релизы** с GitHub:
+
+```bash
 python3 tools/build.py --refresh
+```
 
-# картинки превью, после правки текстов, разделов или src/og.html (нужен Chrome или Chromium)
+Без токена GitHub разрешает 60 запросов в час. `--refresh` заодно показывает публичные репозитории, которых ещё нет на странице.
+
+**Картинки превью,** после правки текстов, разделов или `src/og.html`:
+
+```bash
 python3 tools/og.py
+```
 
-# проверки, те же, что в CI
+Нужен Chrome или Chromium.
+
+**Проверки,** те же, что в CI:
+
+```bash
 python3 tools/build.py --check
 python3 -m unittest discover -s tests -v
 bash tools/audit.sh
 ```
-
-`--refresh` заодно показывает публичные репозитории, которых ещё нет на странице.
 
 <a id="ru-license"></a>
 
