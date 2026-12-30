@@ -95,8 +95,8 @@
       "emoji": "🐳",
       "en": "Containers and self-hosting",
       "ru": "Контейнеры и селфхостинг",
-      "en_note": "Tools for a home server: one gateway for all Telegram alerts, notifiers for containers, GitHub, Nextcloud and hardware errors, logs from all servers on one page, copies of locally built images and a job feed.",
-      "ru_note": "Инструменты для домашнего сервера: один шлюз для всех уведомлений в Telegram, уведомители о контейнерах, GitHub, Nextcloud и аппаратных ошибках, логи всех серверов на одной странице, копии локально собранных образов и лента вакансий.",
+      "en_note": "Tools for a home server: one gateway for all Telegram alerts, notifiers for containers, GitHub, Nextcloud and hardware errors, logs from all servers on one page, copies of locally built images, a job feed and Steam and Twitch news.",
+      "ru_note": "Инструменты для домашнего сервера: один шлюз для всех уведомлений в Telegram, уведомители о контейнерах, GitHub, Nextcloud и аппаратных ошибках, логи всех серверов на одной странице, копии локально собранных образов, лента вакансий и новости Steam и Twitch.",
       "projects": [
         {
           "repo": "telegram-visord-notify",
@@ -171,6 +171,14 @@
           "ru": "Вакансии hh.ru и Авито из почты в Telegram: одно сообщение на вакансию, дубли склеиваются, стоп-слова, история в PostgreSQL."
         },
         {
+          "repo": "games-notify",
+          "emoji": "🕹️",
+          "title": "Games notify",
+          "tags": ["Python", "Steam", "Twitch", "Telegram"],
+          "en": "Hourly Telegram digests of Steam game updates (builds, patch notes, DLC, prices, discounts) and Twitch Drops campaigns.",
+          "ru": "Ежечасные сводки в Telegram: обновления игр Steam (сборки, патчноуты, DLC, цены, скидки) и кампании Twitch Drops."
+        },
+        {
           "repo": "elecard-deploy",
           "emoji": "📡",
           "title": "Elecard deploy",
@@ -209,8 +217,8 @@
           "emoji": "💽",
           "title": "Desktop HDD stats",
           "tags": ["Python", "SMART", "PostgreSQL", "Grafana"],
-          "en": "SMART of your home Linux PCs in one place: HDD, SSD and NVMe every 10 minutes, a weekly self-test, Telegram alerts, history in PostgreSQL, Prometheus metrics and a Grafana dashboard.",
-          "ru": "SMART домашних Linux-ПК в одном месте: HDD, SSD и NVMe каждые 10 минут, еженедельный самотест, уведомления в Telegram, история в PostgreSQL, метрики Prometheus и дашборд Grafana."
+          "en": "SMART of your home Linux PCs in one place: HDD, SSD and NVMe every 10 minutes, a daily self-test, Telegram alerts, history in PostgreSQL, Prometheus metrics and a Grafana dashboard.",
+          "ru": "SMART домашних Linux-ПК в одном месте: HDD, SSD и NVMe каждые 10 минут, самотест раз в сутки, уведомления в Telegram, история в PostgreSQL, метрики Prometheus и дашборд Grafana."
         }
       ]
     },
@@ -245,8 +253,8 @@
       "emoji": "🐧",
       "en": "Linux desktop",
       "ru": "Linux на ПК",
-      "en_note": "Desktop fixes and looks: a GNOME-style Xfce, Conky skins, a snap cleaner and a working Telegram on Ubuntu.",
-      "ru_note": "Исправления и внешний вид рабочего стола: Xfce в стиле GNOME, скины Conky, чистка snap и рабочий Telegram на Ubuntu.",
+      "en_note": "Desktop fixes and looks: a GNOME-style Xfce, Conky skins, a snap cleaner, a keyboard tool and a working Telegram on Ubuntu.",
+      "ru_note": "Исправления и внешний вид рабочего стола: Xfce в стиле GNOME, скины Conky, чистка snap, утилита для клавиатуры и рабочий Telegram на Ubuntu.",
       "projects": [
         {
           "repo": "xfce-panels-gnome-style",
@@ -271,6 +279,14 @@
           "tags": ["snap", "systemd", "bash"],
           "en": "Removes old snap revisions by itself every 3 days: only the disabled ones, the current app and its data stay. A short Telegram report.",
           "ru": "Сам удаляет старые ревизии snap раз в 3 дня: только отключённые, текущее приложение и его данные остаются. Короткий отчёт в Telegram."
+        },
+        {
+          "repo": "ak820-pro-tool",
+          "emoji": "⌨️",
+          "title": "AK820 Pro tool",
+          "tags": ["Python", "Linux", "Windows", "macOS"],
+          "en": "Clock and sleep timer of the Ajazz AK820 Pro keyboard from Linux, Windows and macOS, without the vendor's program.",
+          "ru": "Часы и таймер сна клавиатуры Ajazz AK820 Pro из Linux, Windows и macOS, без программы производителя."
         },
         {
           "repo": "telegram-snap-webview-fix",
